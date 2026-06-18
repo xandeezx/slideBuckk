@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUCK — Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #ccc;
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    .slide-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1a1a1a;
+      padding: 10px 20px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      color: #6d66f3;
+      letter-spacing: -0.03em;
+      margin-right: 12px;
+    }
+    .nav-dot {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      color: #555;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .nav-dot:hover { background: #2a2a3a; color: #aaa; border-color: #3a3a4a; }
+    .nav-dot.active { background: #6d66f3; border-color: #6d66f3; color: #fff; }
+
+    /* ─── DECK ────────────────────────────────────────── */
+    .deck {
+      padding-top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── LABELS COMUNS ───────────────────────────────── */
+    .slide-label {
+      font-size: clamp(8px, 0.55vw, 11px);
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: #444;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 01 — CAPA
+    ════════════════════════════════════════════════════ */
+    .s01 {
+      background: #080810;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6% 8%;
+    }
+    .s01-bg-grid {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr; gap: 2px; opacity: 0.15;
+      pointer-events: none;
+    }
+    .s01-bg-grid div:nth-child(1) { background: #6d66f3; }
+    .s01-bg-grid div:nth-child(2) { background: #22dda8; }
+    .s01-bg-grid div:nth-child(3) { background: #22dda8; }
+    .s01-bg-grid div:nth-child(4) { background: #6d66f3; }
+    .s01-eyebrow {
+      font-size: clamp(8px, 0.65vw, 11px);
+      font-weight: 500; letter-spacing: 0.2em;
+      color: #6d66f3; text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 2.5%;
+    }
+    .s01-title {
+      font-size: clamp(40px, 6.5vw, 96px);
+      font-weight: 900; color: #f0f0ff;
+      line-height: 1; letter-spacing: -0.03em;
+      margin-bottom: 1.5%;
+    }
+    .s01-title span { color: #6d66f3; }
+    .s01-sub {
+      font-size: clamp(10px, 1.3vw, 18px);
+      color: #8888bb; font-weight: 300;
+      max-width: 50%; line-height: 1.55;
+      margin-bottom: 5%;
+    }
+    .s01-tags { display: flex; gap: 0.8%; flex-wrap: wrap; }
+    .s01-tag {
+      font-size: clamp(7px, 0.6vw, 10px);
+      font-family: 'JetBrains Mono', monospace;
+      color: #4444aa; border: 1px solid #22224a;
+      padding: 0.4% 0.9%; border-radius: 4px;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 02 — PROBLEMA
+    ════════════════════════════════════════════════════ */
+    .s02 {
+      background: #0c0c0c;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s02-body {
+      display: flex; align-items: flex-start; gap: 6%; flex: 1; padding-top: 3%;
+    }
+    .s02-headline {
+      font-size: clamp(22px, 3.8vw, 56px);
+      font-weight: 800; color: #eee; line-height: 1.1;
+      letter-spacing: -0.02em; flex: 0 0 44%;
+    }
+    .s02-headline em { font-style: normal; color: #e25a4a; }
+    .s02-items {
+      flex: 1; display: flex; flex-direction: column; gap: 4%; padding-top: 1%;
+    }
+    .s02-item {
+      display: flex; align-items: flex-start; gap: 3%;
+      padding-bottom: 4%; border-bottom: 0.5px solid #1d1d1d;
+    }
+    .s02-item:last-child { border-bottom: none; }
+    .s02-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(7px, 0.55vw, 10px);
+      color: #e25a4a; font-weight: 500; padding-top: 0.2%; flex-shrink: 0;
+    }
+    .s02-text { font-size: clamp(8px, 0.85vw, 13px); color: #999; line-height: 1.5; }
+    .s02-text strong {
+      color: #ddd; font-weight: 500; display: block; margin-bottom: 1%;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 03 — IMPACTO
+    ════════════════════════════════════════════════════ */
+    .s03 {
+      background: #0d0808;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s03-body {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 2%; padding-top: 4%;
+    }
+    .s03-card {
+      border-top: 2px solid #e25a4a; padding-top: 5%;
+      display: flex; flex-direction: column; gap: 3%;
+    }
+    .s03-card-num {
+      font-size: clamp(20px, 3.5vw, 52px); font-weight: 800;
+      color: #e25a4a; line-height: 1; letter-spacing: -0.04em;
+    }
+    .s03-card-label { font-size: clamp(8px, 0.7vw, 12px); color: #888; line-height: 1.5; }
+    .s03-card-label strong {
+      color: #ccc; display: block; font-weight: 500;
+      font-size: clamp(9px, 0.8vw, 13px); margin-bottom: 1%;
+    }
+    .s03-quote {
+      grid-column: span 3;
+      font-size: clamp(9px, 1.2vw, 17px); color: #555; font-style: italic;
+      border-left: 2px solid #e25a4a; padding-left: 3%;
+      margin-top: 2%; line-height: 1.6;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 04 — SOLUÇÃO
+    ════════════════════════════════════════════════════ */
+    .s04 {
+      background: #070d0a;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s04-body { flex: 1; display: flex; align-items: center; gap: 6%; padding-top: 2%; }
+    .s04-left { flex: 0 0 45%; }
+    .s04-big {
+      font-size: clamp(22px, 4vw, 60px); font-weight: 900; color: #f0fff8;
+      line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 3%;
+    }
+    .s04-big span { color: #22dda8; }
+    .s04-desc { font-size: clamp(8px, 0.85vw, 13px); color: #5a8a70; line-height: 1.7; }
+    .s04-right { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2%; }
+    .s04-pill {
+      background: #0f2018; border: 1px solid #1a3528;
+      border-radius: 8px; padding: 4% 5%;
+    }
+    .s04-pill-ico {
+      font-size: clamp(7px, 0.65vw, 10px); font-family: 'JetBrains Mono', monospace;
+      color: #22dda8; margin-bottom: 3%; letter-spacing: 0.1em;
+    }
+    .s04-pill-title { font-size: clamp(8px, 0.8vw, 13px); color: #ccc; font-weight: 500; margin-bottom: 1%; }
+    .s04-pill-desc { font-size: clamp(7px, 0.65vw, 10px); color: #4a7060; line-height: 1.5; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 05 — FLUXO
+    ════════════════════════════════════════════════════ */
+    .s05 {
+      background: #080810;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s05-body { flex: 1; display: flex; align-items: center; padding-top: 2%; }
+    .s05-flow { width: 100%; display: flex; align-items: center; gap: 1.5%; }
+    .s05-step {
+      flex: 1;
+      background: #0f0f1f; border: 1px solid #1a1a2e;
+      border-radius: 10px; padding: 4%;
+    }
+    .s05-step-n {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(6px, 0.5vw, 9px);
+      color: #4444bb; margin-bottom: 3%; letter-spacing: 0.1em;
+    }
+    .s05-step-actor {
+      font-size: clamp(6px, 0.55vw, 9px); color: #6d66f3;
+      text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500;
+      margin-bottom: 2%; font-family: 'JetBrains Mono', monospace;
+    }
+    .s05-step-title { font-size: clamp(8px, 0.85vw, 13px); font-weight: 600; color: #ddd; margin-bottom: 2%; }
+    .s05-step-desc { font-size: clamp(6px, 0.6vw, 10px); color: #555; line-height: 1.5; }
+    .s05-arrow { font-size: clamp(10px, 0.8vw, 14px); color: #2a2a4a; flex-shrink: 0; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 06 — FUNCIONALIDADES
+    ════════════════════════════════════════════════════ */
+    .s06 {
+      background: #090909;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s06-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5%; padding-top: 3%;
+    }
+    .s06-feat {
+      padding: 5% 5% 5%; border-top: 1px solid #1e1e1e;
+      display: flex; flex-direction: column; gap: 2%;
+    }
+    .s06-feat.hi { border-top-color: #6d66f3; }
+    .s06-feat-label {
+      font-size: clamp(6px, 0.5vw, 9px); font-family: 'JetBrains Mono', monospace;
+      color: #333; text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .s06-feat.hi .s06-feat-label { color: #4444aa; }
+    .s06-feat-title { font-size: clamp(8px, 0.8vw, 13px); color: #ccc; font-weight: 500; }
+    .s06-feat.hi .s06-feat-title { color: #9999ee; }
+    .s06-feat-desc { font-size: clamp(6px, 0.6vw, 10px); color: #555; line-height: 1.5; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 07 — ARQUITETURA
+    ════════════════════════════════════════════════════ */
+    .s07 {
+      background: #080810;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s07-body { flex: 1; display: flex; gap: 4%; padding-top: 3%; }
+    .s07-col { flex: 1; display: flex; flex-direction: column; gap: 2%; }
+    .s07-col-title {
+      font-size: clamp(6px, 0.55vw, 9px); font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase; letter-spacing: 0.2em; font-weight: 500;
+      padding-bottom: 2%; border-bottom: 1px solid;
+    }
+    .s07-col-title.violet { color: #6d66f3; border-bottom-color: #22224a; }
+    .s07-col-title.teal   { color: #22dda8; border-bottom-color: #0f2a22; }
+    .s07-col-title.amber  { color: #f5a623; border-bottom-color: #2a1e06; }
+    .s07-col-title.gray   { color: #888;    border-bottom-color: #1e1e1e; }
+    .s07-layer {
+      background: #0f0f1f; border: 0.5px solid #1a1a2e;
+      border-radius: 6px; padding: 3% 4%;
+    }
+    .s07-layer.teal-bg  { background: #071510; border-color: #0f2a22; }
+    .s07-layer.amber-bg { background: #100c02; border-color: #2a1e06; }
+    .s07-layer.gray-bg  { background: #0f0f0f; border-color: #1e1e1e; }
+    .s07-layer-name { font-size: clamp(8px, 0.7vw, 12px); color: #ccc; font-weight: 500; margin-bottom: 1%; }
+    .s07-layer-desc { font-size: clamp(6px, 0.55vw, 9px); color: #555; line-height: 1.4; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 08 — TECNOLOGIAS
+    ════════════════════════════════════════════════════ */
+    .s08 {
+      background: #090909;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s08-body { flex: 1; display: flex; gap: 5%; padding-top: 3%; align-items: flex-start; }
+    .s08-group { flex: 1; }
+    .s08-group-title {
+      font-size: clamp(6px, 0.5vw, 9px); font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase; letter-spacing: 0.2em; color: #444;
+      margin-bottom: 4%; padding-bottom: 3%; border-bottom: 0.5px solid #1a1a1a;
+    }
+    .s08-tech { margin-bottom: 5%; display: flex; align-items: flex-start; gap: 4%; }
+    .s08-tech-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 1.2%;
+    }
+    .s08-tech-dot.v { background: #6d66f3; }
+    .s08-tech-dot.t { background: #22dda8; }
+    .s08-tech-dot.a { background: #f5a623; }
+    .s08-tech-name { font-size: clamp(8px, 0.75vw, 12px); color: #ddd; font-weight: 500; margin-bottom: 1%; }
+    .s08-tech-why { font-size: clamp(6px, 0.58vw, 10px); color: #555; line-height: 1.5; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 09 — DIFERENCIAIS
+    ════════════════════════════════════════════════════ */
+    .s09 {
+      background: #070d0a;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s09-body { flex: 1; display: flex; align-items: center; gap: 6%; padding-top: 2%; }
+    .s09-left { flex: 0 0 35%; }
+    .s09-headline {
+      font-size: clamp(20px, 3.5vw, 52px); font-weight: 800; color: #f0fff8;
+      line-height: 1.1; letter-spacing: -0.03em;
+    }
+    .s09-headline span { color: #22dda8; }
+    .s09-sub { font-size: clamp(8px, 0.75vw, 12px); color: #4a8060; margin-top: 3%; line-height: 1.6; }
+    .s09-right { flex: 1; display: flex; flex-direction: column; gap: 3%; }
+    .s09-diff {
+      display: flex; align-items: center; gap: 3%; padding: 3% 4%;
+      background: #0a1a10; border: 0.5px solid #1a3025; border-radius: 8px;
+    }
+    .s09-diff-icon {
+      font-size: clamp(6px, 0.55vw, 9px); font-family: 'JetBrains Mono', monospace;
+      color: #22dda8; flex-shrink: 0;
+    }
+    .s09-diff-text { font-size: clamp(8px, 0.75vw, 12px); color: #bbb; font-weight: 400; }
+    .s09-diff-badge {
+      margin-left: auto; font-size: clamp(6px, 0.5vw, 9px);
+      font-family: 'JetBrains Mono', monospace;
+      color: #0f6e56; text-transform: uppercase; letter-spacing: 0.1em;
+      flex-shrink: 0; padding-left: 4%;
+    }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 10 — RESULTADOS
+    ════════════════════════════════════════════════════ */
+    .s10 {
+      background: #080810;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s10-body {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 3%; padding-top: 3%;
+    }
+    .s10-persona { display: flex; flex-direction: column; gap: 3%; }
+    .s10-persona-label {
+      font-size: clamp(6px, 0.5vw, 9px); font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      padding-bottom: 3%; border-bottom: 1.5px solid;
+    }
+    .s10-persona-label.aluno { color: #6d66f3; border-bottom-color: #6d66f3; }
+    .s10-persona-label.coord { color: #22dda8; border-bottom-color: #22dda8; }
+    .s10-persona-label.inst  { color: #f5a623; border-bottom-color: #f5a623; }
+    .s10-item {
+      font-size: clamp(7px, 0.7vw, 11px); color: #777; line-height: 1.5;
+      padding: 2% 0; border-bottom: 0.5px solid #141414;
+      display: flex; align-items: baseline; gap: 2%;
+    }
+    .s10-item::before { content: '—'; color: #333; flex-shrink: 0; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 11 — FUTURO
+    ════════════════════════════════════════════════════ */
+    .s11 {
+      background: #090909;
+      padding: 5% 8%;
+      justify-content: space-between;
+    }
+    .s11-body { flex: 1; display: flex; gap: 5%; padding-top: 3%; align-items: flex-start; }
+    .s11-now   { flex: 0 0 40%; }
+    .s11-future { flex: 1; }
+    .s11-section-label {
+      font-size: clamp(6px, 0.5vw, 9px); font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      margin-bottom: 4%; padding-bottom: 3%; border-bottom: 0.5px solid;
+    }
+    .s11-section-label.now    { color: #555; border-bottom-color: #222; }
+    .s11-section-label.future { color: #6d66f3; border-bottom-color: #22224a; }
+    .s11-roadmap { display: flex; flex-direction: column; gap: 3%; }
+    .s11-road-item { display: flex; gap: 3%; align-items: flex-start; }
+    .s11-road-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 1%;
+    }
+    .s11-road-dot.done { background: #22dda8; }
+    .s11-road-dot.next { background: #6d66f3; }
+    .s11-road-dot.far  { background: #333; border: 1px solid #444; }
+    .s11-road-title { font-size: clamp(8px, 0.75vw, 12px); color: #ccc; font-weight: 500; }
+    .s11-road-desc { font-size: clamp(6px, 0.58vw, 10px); color: #555; margin-top: 0.5%; line-height: 1.4; }
+
+    /* ════════════════════════════════════════════════════
+       SLIDE 12 — ENCERRAMENTO
+    ════════════════════════════════════════════════════ */
+    .s12 {
+      background: #060610;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 5% 12%;
+    }
+    .s12-eye {
+      font-size: clamp(7px, 0.55vw, 10px); font-family: 'JetBrains Mono', monospace;
+      color: #333; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 4%;
+    }
+    .s12-big {
+      font-size: clamp(26px, 4.5vw, 66px); font-weight: 900;
+      line-height: 1.1; letter-spacing: -0.03em; color: #f0f0ff; margin-bottom: 3%;
+    }
+    .s12-big span { color: #6d66f3; }
+    .s12-sub {
+      font-size: clamp(9px, 1vw, 15px); color: #555; max-width: 55%;
+      margin: 0 auto 5%; line-height: 1.7;
+    }
+    .s12-cta {
+      display: inline-block; font-size: clamp(7px, 0.7vw, 11px);
+      font-family: 'JetBrains Mono', monospace;
+      color: #6d66f3; border: 1px solid #22224a;
+      padding: 1% 2.5%; border-radius: 6px; letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+    .s12-names {
+      position: absolute; bottom: 5%; left: 0; right: 0;
+      text-align: center;
+      font-size: clamp(6px, 0.55vw, 9px); font-family: 'JetBrains Mono', monospace;
+      color: #2a2a3a; letter-spacing: 0.15em;
+    }
+
+    /* ─── SCROLL INDICATOR ───────────────────────────── */
+    .scroll-hint {
+      position: fixed; bottom: 20px; right: 20px;
+      font-size: 10px; font-family: 'JetBrains Mono', monospace;
+      color: #333; letter-spacing: 0.1em;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="slide-nav" id="nav">
+    <span class="nav-logo">BUCK</span>
+  </nav>
+
+  <div class="deck">
+
+    <!-- SLIDE 01 — CAPA -->
+    <section class="slide s01" id="slide-1">
+      <div class="s01-bg-grid" aria-hidden="true">
+        <div></div><div></div><div></div><div></div>
+      </div>
+      <p class="s01-eyebrow">Trabalho de Conclusão de Curso · SENAC · 2025</p>
+      <h1 class="s01-title">BU<span>C</span>K</h1>
+      <p class="s01-sub">Plataforma de gestão de atividades complementares acadêmicas — do envio à validação, em um único fluxo digital.</p>
+      <div class="s01-tags">
+        <span class="s01-tag">SaaS Acadêmico</span>
+        <span class="s01-tag">API-first</span>
+        <span class="s01-tag">Web + Mobile</span>
+        <span class="s01-tag">Node.js · MongoDB · React Native</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 02 — PROBLEMA -->
+    <section class="slide s02" id="slide-2">
+      <div class="slide-header">
+        <span class="slide-label">02 / 12 — O Problema</span>
+      </div>
+      <div class="s02-body">
+        <h2 class="s02-headline">Um processo<br><em>que parou</em><br>no tempo.</h2>
+        <div class="s02-items">
+          <div class="s02-item">
+            <span class="s02-num">01</span>
+            <div class="s02-text">
+              <strong>Gestão por planilhas e e-mails</strong>
+              Cada instituição resolve de forma diferente. Não há um padrão, não há rastreabilidade, não há histórico confiável.
+            </div>
+          </div>
+          <div class="s02-item">
+            <span class="s02-num">02</span>
+            <div class="s02-text">
+              <strong>Documentos físicos e PDFs avulsos</strong>
+              Certificados são entregues por e-mail ou impressos. Coordenadores os recebem de formas diferentes, sem organização centralizada.
+            </div>
+          </div>
+          <div class="s02-item">
+            <span class="s02-num">03</span>
+            <div class="s02-text">
+              <strong>Validação lenta e opaca</strong>
+              O aluno não sabe em qual etapa sua solicitação está. A coordenação não sabe o que já foi analisado. Todo o processo é uma caixa-preta.
+            </div>
+          </div>
+          <div class="s02-item">
+            <span class="s02-num">04</span>
+            <div class="s02-text">
+              <strong>Sem controle de carga horária</strong>
+              Não há como garantir automaticamente que limites por categoria foram respeitados. O controle é manual, sujeito a erro humano.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03 — IMPACTO -->
+    <section class="slide s03" id="slide-3">
+      <div class="slide-header">
+        <span class="slide-label">03 / 12 — Impacto do Problema</span>
+      </div>
+      <div class="s03-body">
+        <div class="s03-card">
+          <p class="s03-card-num">~40%</p>
+          <p class="s03-card-label">
+            <strong>Retrabalho evitável</strong>
+            da carga administrativa dos coordenadores é gasta em tarefas repetitivas de triagem e controle manual de documentos.
+          </p>
+        </div>
+        <div class="s03-card">
+          <p class="s03-card-num">Semanas</p>
+          <p class="s03-card-label">
+            <strong>Para uma validação simples</strong>
+            Um processo que deveria durar dias arrasta-se por semanas — sem nenhuma comunicação ao aluno sobre o status da análise.
+          </p>
+        </div>
+        <div class="s03-card">
+          <p class="s03-card-num">Zero</p>
+          <p class="s03-card-label">
+            <strong>Rastreabilidade real</strong>
+            Nenhum log. Nenhum histórico de quem avaliou o quê, quando e com qual justificativa. Auditoria é impossível.
+          </p>
+        </div>
+        <blockquote class="s03-quote">
+          "O aluno só descobre que está com horas faltando perto do fim do curso — quando já é tarde demais para resolver."
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SLIDE 04 — SOLUÇÃO -->
+    <section class="slide s04" id="slide-4">
+      <div class="slide-header">
+        <span class="slide-label">04 / 12 — A Solução</span>
+      </div>
+      <div class="s04-body">
+        <div class="s04-left">
+          <h2 class="s04-big">Um fluxo.<br><span>Do envio</span><br>à aprovação.</h2>
+          <p class="s04-desc">BUCK centraliza toda a gestão de atividades complementares em uma plataforma única, com regras automáticas, notificações em tempo real e acesso web e mobile para alunos, coordenadores e administradores.</p>
+        </div>
+        <div class="s04-right">
+          <div class="s04-pill">
+            <p class="s04-pill-ico">↗ ALUNO</p>
+            <p class="s04-pill-title">Envio com certificado</p>
+            <p class="s04-pill-desc">Submete a atividade com PDF anexado, seleciona categoria e aguarda validação — tudo pelo app ou web.</p>
+          </div>
+          <div class="s04-pill">
+            <p class="s04-pill-ico">↗ SISTEMA</p>
+            <p class="s04-pill-title">Regras por curso</p>
+            <p class="s04-pill-desc">Valida automaticamente limites de horas por categoria, conforme as regras cadastradas pela instituição.</p>
+          </div>
+          <div class="s04-pill">
+            <p class="s04-pill-ico">↗ COORDENADOR</p>
+            <p class="s04-pill-title">Avaliação e feedback</p>
+            <p class="s04-pill-desc">Aprova ou rejeita com justificativa. O aluno é notificado automaticamente por e-mail.</p>
+          </div>
+          <div class="s04-pill">
+            <p class="s04-pill-ico">↗ RESULTADO</p>
+            <p class="s04-pill-title">Progresso em tempo real</p>
+            <p class="s04-pill-desc">Dashboard com horas validadas, taxa de aprovação e trilha de auditoria completa de cada ação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05 — FLUXO -->
+    <section class="slide s05" id="slide-5">
+      <div class="slide-header">
+        <span class="slide-label">05 / 12 — Fluxo do Sistema</span>
+      </div>
+      <div class="s05-body">
+        <div class="s05-flow">
+          <div class="s05-step">
+            <p class="s05-step-n">PASSO 01</p>
+            <p class="s05-step-actor">Aluno</p>
+            <p class="s05-step-title">Cadastro e acesso</p>
+            <p class="s05-step-desc">Cria conta, seleciona seu curso e acessa o painel via web ou app mobile (iOS/Android).</p>
+          </div>
+          <div class="s05-arrow">›</div>
+          <div class="s05-step">
+            <p class="s05-step-n">PASSO 02</p>
+            <p class="s05-step-actor">Aluno</p>
+            <p class="s05-step-title">Submissão de atividade</p>
+            <p class="s05-step-desc">Preenche nome, categoria e carga horária. Anexa o certificado em PDF diretamente na plataforma.</p>
+          </div>
+          <div class="s05-arrow">›</div>
+          <div class="s05-step">
+            <p class="s05-step-n">PASSO 03</p>
+            <p class="s05-step-actor">Sistema</p>
+            <p class="s05-step-title">Validação automática</p>
+            <p class="s05-step-desc">Verifica regras do curso: limites por categoria, duplicatas e campos obrigatórios. Rejeita ou encaminha.</p>
+          </div>
+          <div class="s05-arrow">›</div>
+          <div class="s05-step">
+            <p class="s05-step-n">PASSO 04</p>
+            <p class="s05-step-actor">Coordenador</p>
+            <p class="s05-step-title">Análise e decisão</p>
+            <p class="s05-step-desc">Acessa a fila de pendências, visualiza o PDF, aprova ou rejeita com observação justificada.</p>
+          </div>
+          <div class="s05-arrow">›</div>
+          <div class="s05-step">
+            <p class="s05-step-n">PASSO 05</p>
+            <p class="s05-step-actor">Sistema</p>
+            <p class="s05-step-title">Notificação + atualização</p>
+            <p class="s05-step-desc">E-mail automático via Resend. Horas aprovadas são somadas ao progresso do aluno em tempo real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06 — FUNCIONALIDADES -->
+    <section class="slide s06" id="slide-6">
+      <div class="slide-header">
+        <span class="slide-label">06 / 12 — Funcionalidades Principais</span>
+      </div>
+      <div class="s06-grid">
+        <div class="s06-feat hi">
+          <p class="s06-feat-label">Auth</p>
+          <p class="s06-feat-title">Autenticação segura</p>
+          <p class="s06-feat-desc">Cadastro e login com perfis distintos para Aluno, Coordenador e Administrador.</p>
+        </div>
+        <div class="s06-feat hi">
+          <p class="s06-feat-label">Upload</p>
+          <p class="s06-feat-title">Envio de certificados</p>
+          <p class="s06-feat-desc">Submissão de atividades com anexo em PDF diretamente na plataforma.</p>
+        </div>
+        <div class="s06-feat hi">
+          <p class="s06-feat-label">Regras</p>
+          <p class="s06-feat-title">Validação por curso</p>
+          <p class="s06-feat-desc">Limites de horas por categoria configurados por curso. Verificação automática a cada envio.</p>
+        </div>
+        <div class="s06-feat hi">
+          <p class="s06-feat-label">Dashboard</p>
+          <p class="s06-feat-title">Painel administrativo</p>
+          <p class="s06-feat-desc">Métricas de aprovação, progresso por aluno e visão geral das solicitações pendentes.</p>
+        </div>
+        <div class="s06-feat">
+          <p class="s06-feat-label">Workflow</p>
+          <p class="s06-feat-title">Aprovação com feedback</p>
+          <p class="s06-feat-desc">Coordenador aprova ou rejeita com observação. Histórico de cada ação preservado.</p>
+        </div>
+        <div class="s06-feat">
+          <p class="s06-feat-label">Email</p>
+          <p class="s06-feat-title">Notificações automáticas</p>
+          <p class="s06-feat-desc">Disparo de e-mails via Resend em cada mudança de status de solicitação.</p>
+        </div>
+        <div class="s06-feat">
+          <p class="s06-feat-label">API</p>
+          <p class="s06-feat-title">Swagger documentado</p>
+          <p class="s06-feat-desc">Todos os endpoints documentados com Swagger UI. API-first, pronta para integrações.</p>
+        </div>
+        <div class="s06-feat">
+          <p class="s06-feat-label">Mobile</p>
+          <p class="s06-feat-title">App React Native</p>
+          <p class="s06-feat-desc">Aplicativo iOS e Android com Expo. Mesma experiência do web, adaptada para mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07 — ARQUITETURA -->
+    <section class="slide s07" id="slide-7">
+      <div class="slide-header">
+        <span class="slide-label">07 / 12 — Arquitetura da Solução</span>
+      </div>
+      <div class="s07-body">
+        <div class="s07-col">
+          <p class="s07-col-title violet">Frontend Web</p>
+          <div class="s07-layer"><p class="s07-layer-name">Interface do Aluno</p><p class="s07-layer-desc">HTML, CSS e JavaScript puro. Comunicação com a API via fetch. PWA-ready.</p></div>
+          <div class="s07-layer"><p class="s07-layer-name">Interface do Coordenador</p><p class="s07-layer-desc">Painel de avaliação de solicitações, fila de pendências e dashboard de métricas.</p></div>
+          <div class="s07-layer"><p class="s07-layer-name">Painel do Administrador</p><p class="s07-layer-desc">Gestão de cursos, categorias, regras e usuários do sistema.</p></div>
+        </div>
+        <div class="s07-col">
+          <p class="s07-col-title teal">Mobile</p>
+          <div class="s07-layer teal-bg"><p class="s07-layer-name">React Native + Expo</p><p class="s07-layer-desc">App multiplataforma iOS e Android. Consome a mesma API REST do frontend web.</p></div>
+          <div class="s07-layer teal-bg"><p class="s07-layer-name">Navegação e Estado</p><p class="s07-layer-desc">Expo Router para navegação nativa. AsyncStorage para persistência local de sessão.</p></div>
+        </div>
+        <div class="s07-col">
+          <p class="s07-col-title amber">Backend API</p>
+          <div class="s07-layer amber-bg"><p class="s07-layer-name">Node.js + Express</p><p class="s07-layer-desc">API RESTful com autenticação JWT. Endpoints documentados via Swagger UI.</p></div>
+          <div class="s07-layer amber-bg"><p class="s07-layer-name">Mongoose + MongoDB</p><p class="s07-layer-desc">Models para User, Course, Category, Rule, Submission. Atlas Cloud como banco de dados.</p></div>
+          <div class="s07-layer amber-bg"><p class="s07-layer-name">Resend (E-mails)</p><p class="s07-layer-desc">Disparo de notificações transacionais em cada atualização de status de solicitação.</p></div>
+        </div>
+        <div class="s07-col">
+          <p class="s07-col-title gray">Infraestrutura</p>
+          <div class="s07-layer gray-bg"><p class="s07-layer-name">MongoDB Atlas</p><p class="s07-layer-desc">Banco de dados gerenciado na nuvem com alta disponibilidade e backups automáticos.</p></div>
+          <div class="s07-layer gray-bg"><p class="s07-layer-name">Armazenamento de PDFs</p><p class="s07-layer-desc">Certificados armazenados com referência no banco. Upload seguro via endpoint dedicado.</p></div>
+          <div class="s07-layer gray-bg"><p class="s07-layer-name">Variáveis de ambiente</p><p class="s07-layer-desc">.env para isolamento de credenciais. Pronto para deploy em Render, Railway ou Vercel.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08 — TECNOLOGIAS -->
+    <section class="slide s08" id="slide-8">
+      <div class="slide-header">
+        <span class="slide-label">08 / 12 — Tecnologias Utilizadas</span>
+      </div>
+      <div class="s08-body">
+        <div class="s08-group">
+          <p class="s08-group-title">Backend</p>
+          <div class="s08-tech"><div class="s08-tech-dot v"></div><div><p class="s08-tech-name">Node.js + Express</p><p class="s08-tech-why">Runtime leve e não-bloqueante. Express oferece roteamento simples e middleware flexível para construção da API REST.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot v"></div><div><p class="s08-tech-name">MongoDB + Mongoose</p><p class="s08-tech-why">Banco orientado a documentos. Mongoose provê schemas tipados, validações nativas e queries expressivas para o domínio acadêmico.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot v"></div><div><p class="s08-tech-name">Swagger / OpenAPI</p><p class="s08-tech-why">Documentação viva da API. Permite que o frontend e o mobile se integrem sem ambiguidade. Visualização interativa built-in.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot v"></div><div><p class="s08-tech-name">Resend</p><p class="s08-tech-why">Serviço de e-mail transacional moderno. Integração simples via SDK, com alta taxa de entrega.</p></div></div>
+        </div>
+        <div class="s08-group">
+          <p class="s08-group-title">Frontend Web</p>
+          <div class="s08-tech"><div class="s08-tech-dot t"></div><div><p class="s08-tech-name">HTML5 + CSS3 + JS</p><p class="s08-tech-why">Stack puro sem framework — decisão intencional para garantir performance máxima e zero dependências no cliente web.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot t"></div><div><p class="s08-tech-name">Fetch API + JWT</p><p class="s08-tech-why">Comunicação com a API via fetch nativo. Autenticação baseada em JWT armazenado no localStorage.</p></div></div>
+        </div>
+        <div class="s08-group">
+          <p class="s08-group-title">Mobile</p>
+          <div class="s08-tech"><div class="s08-tech-dot a"></div><div><p class="s08-tech-name">React Native</p><p class="s08-tech-why">Framework para apps nativos iOS e Android a partir de um único código-base em JavaScript/TypeScript.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot a"></div><div><p class="s08-tech-name">Expo</p><p class="s08-tech-why">Toolchain que acelera o desenvolvimento mobile: build, deploy e acesso a APIs nativas sem configuração manual.</p></div></div>
+          <div class="s08-tech"><div class="s08-tech-dot a"></div><div><p class="s08-tech-name">Expo Router</p><p class="s08-tech-why">Navegação baseada em arquivos, inspirada no Next.js. Facilita deep links e estrutura de rotas consistente entre plataformas.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09 — DIFERENCIAIS -->
+    <section class="slide s09" id="slide-9">
+      <div class="slide-header">
+        <span class="slide-label">09 / 12 — Diferenciais</span>
+      </div>
+      <div class="s09-body">
+        <div class="s09-left">
+          <h2 class="s09-headline">Por que<br><span>BUCK</span><br>é diferente.</h2>
+          <p class="s09-sub">Não é um formulário online. É um sistema com regras de negócio reais, auditoria completa e experiência pensada para quem usa todos os dias.</p>
+        </div>
+        <div class="s09-right">
+          <div class="s09-diff">
+            <span class="s09-diff-icon">✓</span>
+            <span class="s09-diff-text">Regras de validação configuráveis por curso e categoria — não é uma solução genérica.</span>
+            <span class="s09-diff-badge">Núcleo</span>
+          </div>
+          <div class="s09-diff">
+            <span class="s09-diff-icon">✓</span>
+            <span class="s09-diff-text">Trilha de auditoria: cada aprovação e rejeição é registrada com timestamp e responsável.</span>
+            <span class="s09-diff-badge">Governança</span>
+          </div>
+          <div class="s09-diff">
+            <span class="s09-diff-icon">✓</span>
+            <span class="s09-diff-text">Notificações automáticas: o aluno é informado a cada mudança de status sem intervenção manual.</span>
+            <span class="s09-diff-badge">UX</span>
+          </div>
+          <div class="s09-diff">
+            <span class="s09-diff-icon">✓</span>
+            <span class="s09-diff-text">API documentada com Swagger: pronta para integração com sistemas acadêmicos existentes.</span>
+            <span class="s09-diff-badge">Integração</span>
+          </div>
+          <div class="s09-diff">
+            <span class="s09-diff-icon">✓</span>
+            <span class="s09-diff-text">Presença multiplataforma: web (PWA-ready) e mobile nativo iOS/Android com React Native + Expo.</span>
+            <span class="s09-diff-badge">Alcance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 — RESULTADOS -->
+    <section class="slide s10" id="slide-10">
+      <div class="slide-header">
+        <span class="slide-label">10 / 12 — Resultados e Benefícios</span>
+      </div>
+      <div class="s10-body">
+        <div class="s10-persona">
+          <p class="s10-persona-label aluno">Para o Aluno</p>
+          <div class="s10-item">Visibilidade em tempo real do progresso em horas complementares</div>
+          <div class="s10-item">Submissão de atividades de qualquer lugar, pelo celular</div>
+          <div class="s10-item">Notificação imediata sobre aprovação ou rejeição</div>
+          <div class="s10-item">Histórico completo de todas as solicitações enviadas</div>
+          <div class="s10-item">Eliminação da necessidade de enviar e-mails ou entregar papéis</div>
+        </div>
+        <div class="s10-persona">
+          <p class="s10-persona-label coord">Para o Coordenador</p>
+          <div class="s10-item">Fila organizada de pendências com acesso direto ao certificado</div>
+          <div class="s10-item">Validação automática de regras — menos decisões manuais triviais</div>
+          <div class="s10-item">Dashboard com taxa de aprovação e volume por período</div>
+          <div class="s10-item">Registros auditáveis de cada avaliação realizada</div>
+          <div class="s10-item">Redução significativa de retrabalho e e-mails de cobrança</div>
+        </div>
+        <div class="s10-persona">
+          <p class="s10-persona-label inst">Para a Instituição</p>
+          <div class="s10-item">Conformidade com normas do MEC sobre atividades complementares</div>
+          <div class="s10-item">Relatórios e métricas para gestão acadêmica estratégica</div>
+          <div class="s10-item">Escalabilidade: suporta múltiplos cursos com regras independentes</div>
+          <div class="s10-item">API documentada pronta para integração com sistemas legados</div>
+          <div class="s10-item">Posicionamento como instituição moderna e digitalizada</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 — FUTURO -->
+    <section class="slide s11" id="slide-11">
+      <div class="slide-header">
+        <span class="slide-label">11 / 12 — Escalabilidade e Futuro</span>
+      </div>
+      <div class="s11-body">
+        <div class="s11-now">
+          <p class="s11-section-label now">Estado atual — v1.0</p>
+          <div class="s11-roadmap">
+            <div class="s11-road-item"><div class="s11-road-dot done"></div><div><p class="s11-road-title">API REST com autenticação JWT</p><p class="s11-road-desc">Endpoints para usuários, cursos, categorias, regras e solicitações — documentados com Swagger.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot done"></div><div><p class="s11-road-title">Fluxo completo de validação</p><p class="s11-road-desc">Do envio com PDF à aprovação pelo coordenador, com notificação automática por e-mail.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot done"></div><div><p class="s11-road-title">App mobile iOS e Android</p><p class="s11-road-desc">React Native + Expo com a mesma funcionalidade do frontend web.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot done"></div><div><p class="s11-road-title">Dashboard com métricas</p><p class="s11-road-desc">Painel administrativo com visão geral de aprovações, rejeições e progresso por aluno.</p></div></div>
+          </div>
+        </div>
+        <div class="s11-future">
+          <p class="s11-section-label future">Próximas evoluções</p>
+          <div class="s11-roadmap">
+            <div class="s11-road-item"><div class="s11-road-dot next"></div><div><p class="s11-road-title">OCR automático em certificados</p><p class="s11-road-desc">Extração automática de dados do PDF — nome, data e carga horária — eliminando preenchimento manual.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot next"></div><div><p class="s11-road-title">Integração com SIGAs institucionais</p><p class="s11-road-desc">Conexão via API com sistemas acadêmicos existentes para importar alunos e sincronizar status.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot next"></div><div><p class="s11-road-title">Modelo SaaS multi-tenant</p><p class="s11-road-desc">Uma instância da plataforma servindo múltiplas instituições com isolamento completo de dados.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot far"></div><div><p class="s11-road-title">Análise preditiva de aprovação</p><p class="s11-road-desc">Machine learning para sugerir categorias ao aluno e prever probabilidade de aprovação antes do envio.</p></div></div>
+            <div class="s11-road-item"><div class="s11-road-dot far"></div><div><p class="s11-road-title">Marketplace de atividades</p><p class="s11-road-desc">Catálogo de atividades pré-aprovadas por categoria, com parceiros institucionais integrados.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 — ENCERRAMENTO -->
+    <section class="slide s12" id="slide-12">
+      <p class="s12-eye">Trabalho de Conclusão de Curso · SENAC · 2025</p>
+      <h2 class="s12-big">A burocracia<br>não precisa ser<br><span>manual.</span></h2>
+      <p class="s12-sub">BUCK transforma um processo travado em planilhas e e-mails em um fluxo digital, rastreável e justo para alunos e coordenadores.</p>
+      <a class="s12-cta" href="#">github.com/buck — Disponível para demonstração</a>
+      <p class="s12-names">Desenvolvido por Xande · Alef · SENAC Recife · 2025</p>
+    </section>
+
+  </div>
+
+  <p class="scroll-hint" id="scrollHint">scroll para navegar ↓</p>
+
+  <script>
+    // ── Build nav dots
+    const slides = document.querySelectorAll('.slide');
+    const nav = document.getElementById('nav');
+
+    slides.forEach((slide, i) => {
+      const n = i + 1;
+      const a = document.createElement('a');
+      a.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      a.textContent = String(n).padStart(2, '0');
+      a.href = '#slide-' + n;
+      a.title = 'Slide ' + n;
+      nav.appendChild(a);
+    });
+
+    // ── Active dot on scroll
+    const dots = () => document.querySelectorAll('.nav-dot');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = [...slides].indexOf(e.target);
+          dots().forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      });
+    }, { threshold: 0.45 });
+    slides.forEach(s => obs.observe(s));
+
+    // ── Hide scroll hint after first scroll
+    const hint = document.getElementById('scrollHint');
+    window.addEventListener('scroll', () => {
+      hint.style.opacity = '0';
+    }, { once: true });
+
+    // ── Keyboard navigation
+    let current = 0;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        current = Math.min(current + 1, slides.length - 1);
+        slides[current].scrollIntoView({ behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        current = Math.max(current - 1, 0);
+        slides[current].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // ── Track current slide index for keyboard nav
+    const slideObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) current = [...slides].indexOf(e.target);
+      });
+    }, { threshold: 0.5 });
+    slides.forEach(s => slideObs.observe(s));
+  </script>
+</body>
+</html>
